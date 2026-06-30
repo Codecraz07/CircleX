@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Create Post - CircleX</title>
+
+<link rel="stylesheet" href="{% static 'css/create_post.css' %}">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- Header -->
+
+<div class="header">
+
+<a href="/">
+Cancel
+</a>
+
+
+<h2>
+Create Post
+</h2>
+
+
+<button form="postForm">
+Post
+</button>
+
+
+</div>
+
+
+
+
+<form 
+id="postForm"
+method="POST"
+enctype="multipart/form-data">
+
+
+{% csrf_token %}
+
+
+
+<!-- Image Preview -->
+
+
+<div class="image-box">
+
+
+<img id="preview"
+src="{% static 'images/upload.png' %}">
+
+
+</div>
+
+
+
+<input 
+type="file"
+name="image"
+id="imageInput"
+accept="image/*"
+required>
+
+
+
+<!-- Caption -->
+
+
+<textarea
+
+name="caption"
+
+placeholder="Write a caption..."
+
+></textarea>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+const input =
+document.getElementById("imageInput");
+
+
+const preview =
+document.getElementById("preview");
+
+
+
+input.onchange = e =>{
+
+
+const file =
+e.target.files[0];
+
+
+if(file){
+
+
+preview.src =
+URL.createObjectURL(file);
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

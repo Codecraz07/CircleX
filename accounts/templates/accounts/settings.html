@@ -1,0 +1,86 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+CircleX Settings
+</title>
+
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+
+</head>
+
+
+<body>
+
+
+<div class="settings">
+
+
+<div class="top">
+
+<a href="/account/profile/{{request.user.id}}/">
+←
+</a>
+
+<h2>
+Settings
+</h2>
+
+</div>
+
+
+<div class="menu">
+
+
+<a href="/account/editprofile" class="editprofile">
+✏️ Edit Profile
+</a>
+
+
+<a href="/account/privacy" class="privacy">
+🔒 Privacy
+</a>
+
+
+<a href="/account/Notifications" class="Notifications">
+🔔 Notifications
+</a>
+
+
+<a href="/account/Theme" class="Theme">
+🌙 Theme
+</a>
+
+
+<a href="/account/Account Center" class="Account Center">
+📱 Account Center
+</a>
+
+
+<a href="/account/changepassword" class="changepassword">
+🔑 Change Password
+</a>
+
+
+
+<a href="/account/logout/" class="logout">
+
+Logout
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

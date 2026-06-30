@@ -1,0 +1,535 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+    background:#f5f6fa;
+    font-family:Arial,sans-serif;
+}
+
+
+
+.app{
+    width:430px;
+    min-height:100vh;
+    margin:auto;
+    background:white;
+    overflow:hidden;
+}
+
+
+/* HEADER */
+
+.header{
+
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+
+    font-size:22px;
+
+}
+
+
+.header a{
+
+    text-decoration:none;
+    color:black;
+
+}
+
+
+
+/* PROFILE */
+
+.profile-box{
+
+    padding:20px;
+
+}
+
+
+
+.photo-area{
+
+    position:relative;
+    width:95px;
+    height:95px;
+
+}
+
+
+
+.profile-img{
+
+    width:95px;
+    height:95px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid #2196f3;
+
+}
+
+
+
+.profile-box{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+
+
+.profile-box > .photo-area{
+
+    margin-bottom:15px;
+
+}
+
+
+
+.details{
+
+    padding-left:0;
+
+}
+
+
+
+.details h1{
+
+    font-size:24px;
+    margin-bottom:5px;
+
+}
+
+
+
+.details p{
+
+    margin-top:8px;
+    color:#555;
+
+}
+
+
+
+
+/* ADD PHOTO BUTTON */
+
+.add-photo{
+
+    position:absolute;
+
+    right:-5px;
+    bottom:0;
+
+    width:32px;
+    height:32px;
+
+    border-radius:50%;
+
+    background:#2196f3;
+
+    color:white;
+
+    border:3px solid white;
+
+    font-size:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+
+/* BUTTON AREA */
+
+
+.details a{
+
+    text-decoration:none;
+
+}
+
+
+
+.follow-btn,
+.following-btn,
+.message-btn,
+.share-btn,
+.edit-btn{
+
+
+    height:38px;
+
+    border-radius:8px;
+
+    margin-top:15px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+
+.follow-btn{
+
+    width:120px;
+
+    background:#0095f6;
+
+    color:white;
+
+    border:none;
+
+}
+
+
+
+.following-btn{
+
+    width:120px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+.message-btn{
+
+    width:120px;
+
+    margin-left:5px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+.share-btn{
+
+    width:90px;
+
+    margin-left:5px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+.edit-btn{
+
+    width:250px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+/* STATS */
+
+
+.stats{
+
+    margin:10px 20px;
+
+    padding:20px 5px;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 20px #ddd;
+
+}
+
+
+
+.stats div{
+
+    text-align:center;
+
+}
+
+
+
+.stats b{
+
+    display:block;
+
+    font-size:20px;
+
+}
+
+
+
+.stats span{
+
+    color:#666;
+
+}
+
+
+
+
+
+/* STORY */
+
+
+.story{
+
+    display:flex;
+
+    padding:20px;
+
+}
+
+
+
+.add{
+
+    height:65px;
+
+    width:65px;
+
+    border-radius:50%;
+
+    border:2px solid #ddd;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:35px;
+
+}
+
+
+
+/* TABS */
+
+
+.tabs{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:15px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+.tabs span{
+
+    font-size:15px;
+
+}
+
+
+
+.active{
+
+    color:#2196f3;
+
+    border-bottom:3px solid #2196f3;
+
+    padding-bottom:10px;
+
+}
+
+
+
+
+/* POSTS */
+
+
+.posts-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:2px;
+
+}
+
+
+
+.post-item{
+
+    aspect-ratio:1/1;
+
+    overflow:hidden;
+
+}
+
+
+
+.post-item img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+
+
+/* UPLOAD */
+
+
+.upload-box{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.5);
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:1000;
+
+}
+
+
+
+.upload-card{
+
+    background:white;
+
+    width:300px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+
+
+.upload-card a{
+
+    display:block;
+
+    padding:15px;
+
+    margin:10px;
+
+    background:#f2f2f2;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    color:black;
+
+}
+
+
+
+
+/* BOTTOM NAV */
+
+
+.bottom{
+
+    position:fixed;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:430px;
+
+    height:65px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    box-shadow:0 -5px 15px #ddd;
+
+}
+
+
+
+.plus{
+
+    height:55px;
+
+    width:55px;
+
+    background:#2196f3;
+
+    color:white;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:35px;
+
+}

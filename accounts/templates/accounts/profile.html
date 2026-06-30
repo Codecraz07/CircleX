@@ -1,0 +1,362 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CircleX Profile</title>
+
+<link rel="stylesheet" href="{% static 'css/common.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+</head>
+
+
+<body>
+
+
+{% if request.user == profile.user %}
+
+<div class="upload-box" id="uploadBox">
+
+
+<div class="upload-card">
+
+<h3>Create</h3>
+
+
+<a href="/account/story/upload/">
+🟣 Add Story
+</a>
+
+
+<a href="/account/profile/upload/">
+📷 Upload Profile Photo
+</a>
+
+
+<button onclick="closeUpload()">
+Cancel
+</button>
+
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+
+<div class="app">
+
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+<a href="/account/home/{{request.user.id}}/">
+←
+</a>
+
+
+<h2>
+{{profile.user.username}} ✓
+</h2>
+
+
+
+{% if request.user == profile.user %}
+
+<a href="/account/settings/">
+⚙️
+</a>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+
+
+<!-- PROFILE SECTION -->
+
+<div class="profile-box">
+
+
+<div class="top-section">
+
+
+<div class="photo-area">
+
+<img src="{{profile.profile_image.url}}" class="profile-img">
+
+
+{% if request.user == profile.user %}
+
+<button class="add-photo" onclick="openUpload()">
++
+</button>
+
+{% endif %}
+
+</div>
+
+
+
+<div class="right-profile">
+
+
+<p class="username">
+@{{profile.user.username}}
+</p>
+
+
+
+<div class="profile-stats">
+
+
+<div>
+<b>{{posts.count}}</b>
+Posts
+</div>
+
+
+<div>
+<b>{{profile.followers.count}}</b>
+Followers
+</div>
+
+
+<div>
+<b>{{profile.user.following.count}}</b>
+Following
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<p class="bio">
+
+🚀 Developer | Traveller 📍 | Creator
+
+<br>
+
+Building my world with CircleX ✨
+
+</p>
+
+
+
+
+<div class="buttons">
+
+
+{% if request.user == profile.user %}
+
+
+<button class="edit-btn">
+Edit Profile
+</button>
+
+
+{% else %}
+
+
+<a href="/account/follow/{{profile.user.id}}/">
+
+
+{% if request.user in profile.user.followers.all %}
+
+<button class="following-btn">
+Following
+</button>
+
+
+{% else %}
+
+
+<button class="follow-btn">
+Follow
+</button>
+
+
+{% endif %}
+
+
+</a>
+
+
+<button class="message-btn">
+Message
+</button>
+
+
+<button class="share-btn">
+Share
+</button>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+</div>
+
+
+<!-- STORY -->
+
+{% if request.user == profile.user %}
+
+<div class="story">
+
+
+<div class="add"
+onclick="openUpload()">
+
++
+
+</div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- TABS -->
+
+
+<div class="tabs">
+
+
+<span class="active">
+
+Posts
+
+</span>
+
+
+
+<span>
+
+Reposts
+
+</span>
+
+
+
+<span>
+
+Tagged
+
+</span>
+
+
+
+<span>
+
+Saved
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- POSTS -->
+
+
+<div class="posts-grid">
+
+
+{% for post in posts %}
+
+
+<div class="post-item">
+
+
+<img src="{{post.image.url}}">
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<p>
+
+No Posts Yet
+
+</p>
+
+
+
+{% endfor %}
+
+
+</div>
+
+<!-- Bottom Navigation -->
+
+{% include 'components/bottom_nav.html' %}
+
+<script>
+
+
+function openUpload(){
+
+document.getElementById("uploadBox").style.display="flex";
+
+}
+
+
+
+function closeUpload(){
+
+document.getElementById("uploadBox").style.display="none";
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
